@@ -1,0 +1,1 @@
+Place your actual logo.png file in this static folder. It will be used as both the header logo and favicon.

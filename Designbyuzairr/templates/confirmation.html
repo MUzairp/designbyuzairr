@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Request received — Designbyuzairr{% endblock %}
+{% block content %}
+<header class="nav simple-nav"><a class="brand" href="/"><img src="{{ url_for('static', filename='logo.png') }}" alt="Designbyuzairr logo"></a><a class="nav-cta" href="/">Back to home ↗</a></header>
+<main class="confirmation">
+  <p class="eyebrow">REQUEST RECEIVED</p>
+  <div class="confirm-check">✓</div>
+  <h1>Thank you.<br><span>Your idea is in.</span></h1>
+  <p class="confirm-copy">Your project request has been saved. I'll review the details and contact you by email.</p>
+  <div class="order-id"><span>YOUR ORDER REFERENCE</span><strong>{{ order.order_code }}</strong></div>
+  <div class="payment-info"><strong>What's next?</strong><p>I'll review your brief, confirm the scope and timeline, and share payment instructions if we decide to move forward. Please don't send payment until we've agreed on the project details.</p></div>
+  <a class="submit-button confirm-home" href="/">Return to the website <span>↗</span></a>
+</main>
+<footer class="footer"><a class="footer-brand" href="/">Designbyuzairr<span>®</span></a><span>© 2026 Designbyuzairr</span></footer>
+{% endblock %}
