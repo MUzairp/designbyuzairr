@@ -1,10 +1,19 @@
+
 import os
 
 
 class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY", "development-only-change-this")
-    DATABASE = os.environ.get("DATABASE", "orders.db")
-    UPLOAD_FOLDER = os.environ.get("UPLOAD_FOLDER", "private_uploads")
+
+    # Hosted PostgreSQL connection
+    DATABASE_URL = os.environ.get("DATABASE_URL", "")
+
+    # Temporary upload storage on Vercel
+    UPLOAD_FOLDER = os.environ.get(
+        "UPLOAD_FOLDER",
+        "/tmp/private_uploads" if os.environ.get("VERCEL") else "private_uploads"
+    )
+
     MAX_CONTENT_LENGTH = 25 * 1024 * 1024
 
     ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
