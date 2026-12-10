@@ -18,6 +18,9 @@ from config import Config
 
 app = Flask(__name__)
 app.config.from_object(Config)
+if os.environ.get("VERCEL"):
+    app.config["UPLOAD_FOLDER"] = "/tmp/private_uploads"
+
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
 FONT_TYPES = ["Sans-Serif", "Color Font", "Handwriting", "Monospace (fixed-width)"]
